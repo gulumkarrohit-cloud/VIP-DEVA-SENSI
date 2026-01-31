@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF VIP SENSI - SECURE</title>
+    <style>
+        :root { --primary: #ff4b2b; --bg: #0a0a0a; --card: #151515; --accent: #00ff88; }
+        
+        /* Screenshot Protection Layer (Watermark) */
+        body::before {
+            content: "CONFIDENTIAL - VIP ONLY";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.05); /* Bahut halka dikhega */
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg); 
+            color: white; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            user-select: none; /* Text copy block */
+            -webkit-user-select: none;
+        }
+
+        .box { background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid #333; width: 320px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 10; }
+        .hidden { display: none !important; }
+        h2 { color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+        input { width: 90%; padding: 12px; margin: 15px 0; border-radius: 8px; border: 1px solid #444; background: #222; color: white; text-align: center; font-size: 16px; outline: none; }
+        button { background: linear-gradient(45deg, #ff4b2b, #ff416c); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .ram-btn { background: #333; margin: 10px 0; border: 1px solid #444; }
+        .sensi-row { display: flex; justify-content: space-between; padding: 12px; border-bottom: 1px solid #222; align-items: center; }
+        .val { color: var(--primary); font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body oncontextmenu="return false;"> <div id="lock-screen" class="box">
+        <h2>🔒 VIP LOCK</h2>
+        <input type="text" id="pass-input" placeholder="Enter Code">
+        <button onclick="unlock()">UNLOCK NOW</button>
+        <p id="err" style="color: #ff4d4d; font-size: 14px; display: none; margin-top:10px;">INCORRECT PASSWORD!</p>
+    </div>
+
+    <div id="selection-screen" class="box hidden">
+        <h2>📱 DEVICE RAM</h2>
+        <button class="ram-btn" onclick="showSensi('low')">2GB / 3GB RAM</button>
+        <button class="ram-btn" onclick="showSensi('high')">4GB / 6GB / 8GB+</button>
+    </div>
+
+    <div id="sensi-screen" class="box hidden">
+        <h2 id="device-title">🎯 SETTINGS</h2>
+        <div id="sensi-data"></div>
+        <div style="margin-top: 20px; color: var(--accent); font-size: 13px;" id="dpi-val"></div>
+        <button style="margin-top: 25px; background: #222;" onclick="location.reload()">🔄 EXIT</button>
+    </div>
+
+    <script>
+        // Disable Keyboard Keys (F12, Ctrl+U, Ctrl+Shift+I, etc.)
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 85 || e.keyCode == 83 || e.keyCode == 117))) {
+                return false;
+            }
+        };
+
+        function unlock() {
+            var p = document.getElementById('pass-input').value;
+            if(p === "7066") {
+                document.getElementById('lock-screen').classList.add('hidden');
+                document.getElementById('selection-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('err').style.display = 'block';
+            }
+        }
+
+        function showSensi(ram) {
+            document.getElementById('selection-screen').classList.add('hidden');
+            document.getElementById('sensi-screen').classList.remove('hidden');
+            var data = ""; var dpi = "";
+            if(ram === 'low') {
+                document.getElementById('device-title').innerText = "2-3GB (200)";
+                data = '<div class="sensi-row"><span>General</span><span class="val">200</span></div>' +
+                       '<div class="sensi-row"><span>Red Dot</span><span class="val">198</span></div>' +
+                       '<div class="sensi-row"><span>2X Scope</span><span class="val">200</span></div>' +
+                       '<div class="sensi-row"><span>4X Scope</span><span class="val">200</span></div>' +
+                       '<div class="sensi-row"><span>Sniper</span><span class="val">100</span></div>' +
+                       '<div class="sensi-row" style="color:var(--accent)"><span>Free Look</span><span class="val">190</span></div>';
+                dpi = "💡 DPI: 440";
+            } else {
+                document.getElementById('device-title').innerText = "HIGH-END (200)";
+                data = '<div class="sensi-row"><span>General</span><span class="val">185</span></div>' +
+                       '<div class="sensi-row"><span>Red Dot</span><span class="val">170</span></div>' +
+                       '<div class="sensi-row"><span>2X Scope</span><span class="val">180</span></div>' +
+                       '<div class="sensi-row"><span>4X Scope</span><span class="val">175</span></div>' +
+                       '<div class="sensi-row"><span>Sniper</span><span class="val">90</span></div>' +
+                       '<div class="sensi-row" style="color:var(--accent)"><span>Free Look</span><span class="val">150</span></div>';
+                dpi = "💡 DPI: 560";
+            }
+            document.getElementById('sensi-data').innerHTML = data;
+            document.getElementById('dpi-val').innerText = dpi;
+        }
+    </script>
+</body>
+</html>
